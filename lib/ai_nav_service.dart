@@ -1,10 +1,20 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 import 'dart:io';
+import 'ai_client.dart';
+import 'ai_config.dart';
 import 'app_meta.dart';
 
 class AiNavService {
   static Future<int> nextIndex({required String text, required List<Map<String, dynamic>> controls}) async {
     if (controls.isEmpty) return -1;
+    final ai = await AiConfig.load();
+    if (ai.usable) {
+      try {
+        return await AiClient.pickControl(text: text, controls: controls, config: ai);
+      } catch (_) {
+        return -1;
+      }
+    }
     final client = HttpClient();
     try {
       final request = await client.postUrl(Uri.parse(AppMeta.aiNavUrl));

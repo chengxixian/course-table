@@ -1,7 +1,7 @@
 {
-  "version": "3.2.0",
-  "build": 55,
-  "notes": "本次更新（3.2.0）：\n【内容】收录 4 条院校登录流程上报（auth.tlu.edu.cn ×3、zdjw.tsguas.edu.cn ×1），审核通过后会写入 schools/index.json，届时无需升级即可在「更多院校」看到。\n【说明】应用界面与逻辑相对 3.1.9 没有变化，可以不升级；想对齐仓库状态直接覆盖安装即可。\n【工具】仓库新增 tools/purge-cdn.ps1，发版后一键清理 jsDelivr 上的 version.json 缓存。\n【版本】3.2.0（build 55）。",
-  "apk": "https://gh-proxy.com/https://github.com/chengxixian/course-table/releases/download/v3.2.0/course-table.apk",
-  "page": "https://github.com/chengxixian/course-table/releases/tag/v3.2.0"
+  "version": "3.3.0",
+  "build": 56,
+  "notes": "本次更新（3.3.0）：\n【我的 AI】设置里新增“用我自己的 AI 识别”：填一个 OpenAI 兼容接口（OpenAI / DeepSeek / Kimi / 硅基流动 / 自建网关都可以）+ 模型名 + API Key，识别课表就直接用你自己的账号请求，页面文本不再经过内置中转。Key 用 AES-256-GCM 加密存在本机，界面上只显示掩码；带“测试连接”，401/404/429 会原样摊开告诉你哪一步错了。\n【动效】页面打开/返回改为弹簧转场：缩放带回弹、上浮 + 淡入，返回时目标页先轻微下沉再弹回。\n【预测性返回】Android 13+ 手势返回可预览上一页（左右边滑入时目标页跟着手指缩放），松手才真正返回。\n【版本】3.3.0（build 56）。",
+  "apk": "https://gh-proxy.com/https://github.com/chengxixian/course-table/releases/download/v3.3.0/course-table.apk",
+  "page": "https://github.com/chengxixian/course-table/releases/tag/v3.3.0"
 }

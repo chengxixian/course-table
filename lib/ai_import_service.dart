@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'ai_client.dart';
+import 'ai_config.dart';
 import 'app_meta.dart';
 import 'html_compactor.dart';
 import 'imported_source.dart';
@@ -12,6 +14,27 @@ class AiImportService {
     required Map<String, String> cookies,
     bool strong = false,
   }) async {
+    // “我的 AI”：用户自己填的接口优先，未配置时才走内置中转。
+    final ai = await AiConfig.load();
+    if (ai.usable) {
+      final rawCourses = await AiClient.parseCourses(
+        text: pickTimetableText(text),
+        config: ai,
+        strong: strong,
+      );
+      final courses = rawCourses
+          .whereType<Map>()
+          .map((m) => _AiCourse.fromJson(m.cast<String, dynamic>()))
+          .where((c) => c.name.isNotEmpty && c.day >= 1 && c.day <= 7 && c.startPeriod >= 1)
+          .toList();
+      if (courses.isEmpty) throw StateError('你的 AI 返回的课程不完整');
+      return ImportedSource(
+        url: url,
+        cookies: cookies,
+        html: _buildTable(courses),
+        savedAt: DateTime.now(),
+      );
+    }
     final client = HttpClient();
     try {
       final request = await client.postUrl(Uri.parse(AppMeta.aiParseUrl));

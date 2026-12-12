@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,6 +11,7 @@ import '../calendar_export.dart';
 import '../google_calendar_import.dart';
 import '../models.dart';
 import 'components.dart';
+import 'ai_settings_section.dart';
 import '../pixel_icons.dart';
 import '../ui_theme.dart';
 import 'about_screen.dart';
@@ -246,6 +247,8 @@ class SettingsScreen extends StatelessWidget {
             Text('扫描版 PDF 无法提取文字；文件本身不上传，只发送提取后的文本。', style: TextStyle(fontSize: 9, height: 1.5, color: scheme.onSurfaceVariant)),
           ]),
         ),
+        const SizedBox(height: 12),
+        const AiSettingsSection(),
         const SizedBox(height: 12),
         SectionCard(
           kicker: 'AUTOMATION',

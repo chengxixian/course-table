@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+
+import 'ui/page_motion.dart';
 
 class HsuTheme {
   static const seed = Color(0xFF0B57D0);
@@ -53,6 +55,17 @@ class HsuTheme {
     );
     return base.copyWith(
       textTheme: text,
+      // 打开/返回统一走弹簧转场；Android 上的手势返回额外启用预测性返回预览。
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: <TargetPlatform, PageTransitionsBuilder>{
+          TargetPlatform.android: SpringPageTransitionsBuilder(),
+          TargetPlatform.windows: SpringPageTransitionsBuilder(),
+          TargetPlatform.linux: SpringPageTransitionsBuilder(),
+          TargetPlatform.fuchsia: SpringPageTransitionsBuilder(),
+          TargetPlatform.iOS: ZoomPageTransitionsBuilder(),
+          TargetPlatform.macOS: ZoomPageTransitionsBuilder(),
+        },
+      ),
       scaffoldBackgroundColor: scheme.surface,
       cardTheme: CardThemeData(
         color: scheme.surfaceContainerLow,
