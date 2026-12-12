@@ -1,7 +1,7 @@
 {
-  "version": "3.1.9",
-  "build": 54,
-  "notes": "更新检查改为多源取最新，单个 CDN 缓存过期不再提示已是最新；下载默认走国内高速镜像（gh-proxy），慢源 20 秒自动切换。包含 3.1.7/3.1.8 的安装器与缓存修复。",
-  "apk": "https://gh-proxy.com/https://github.com/chengxixian/course-table/releases/download/v3.1.9/course-table.apk",
-  "page": "https://github.com/chengxixian/course-table/releases/tag/v3.1.9"
+  "version": "3.2.0",
+  "build": 55,
+  "notes": "本次更新（3.2.0）：\n【登录流程】新增 4 条院校登录流程上报，进入待审核队列：auth.tlu.edu.cn ×3、zdjw.tsguas.edu.cn ×1，可在“更多院校”里试用。\n【更新检查】多源取最新与 CDN 缓存时间戳改造一并进入正式包：单个 CDN 缓存过期不再误报“已是最新”。\n【工具】新增 tools/purge-cdn.ps1，发版后可一键清理 jsDelivr / Fastly / Gcore 缓存。\n【修复】沿用 3.1.9 的慢充镜像与后台下载修复，覆盖升级不需卸载。",
+  "apk": "https://gh-proxy.com/https://github.com/chengxixian/course-table/releases/download/v3.2.0/course-table.apk",
+  "page": "https://github.com/chengxixian/course-table/releases/tag/v3.2.0"
 }
